@@ -1,0 +1,105 @@
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------------- MOBILE FIRST ---------------- */
+body {
+    background-color: #dedede;
+    margin: 15px;
+    padding: 5px;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+/* FIGURE BASE */
+figure {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    border: 3px solid #333;
+    overflow: hidden;
+}
+
+/* IMÁGENES MISMO TAMAÑO */
+img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ---------------- TABLET (≥ 772px) ---------------- */
+@media (min-width: 772px) {
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    figure {
+        border-radius: 50%;
+        padding: 0;
+        aspect-ratio: 1 / 1;  /* círculo perfecto */
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* IMPORTANTE:
+       NO se expande la última figura
+       para evitar que se vuelva gigante.
+    */
+}
+
+/* ---------------- DESKTOP (≥ 992px) ---------------- */
+@media (min-width: 992px) {
+
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* figuras normales rectangulares */
+    figure {
+        border-radius: 0;
+        padding: 15px;
+        aspect-ratio: auto;
+    }
+
+    img {
+        height: 250px;  /* mantiene tamaño uniforme */
+    }
+}
+
+/* ---------------- REDUCED MOTION ---------------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ---------------- DARK MODE ---------------- */
+@media (prefers-color-scheme: dark) {
+    figure {
+        background-color: #1a1a1a;
+        color: #f8e88c;
+        border-color: #000;
+    }
+
+    body {
+        background-color: #111;
+        color: #eee;
+    }
+}
